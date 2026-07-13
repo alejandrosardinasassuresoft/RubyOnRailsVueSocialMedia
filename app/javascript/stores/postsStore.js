@@ -28,7 +28,7 @@ export const usePostStore = defineStore("posts", {
 
                 this.posts = response.data
             } catch (error) {
-                catchError(error)
+                this.catchError(error)
             }finally{
                 this.loading = false
             }
@@ -42,7 +42,7 @@ export const usePostStore = defineStore("posts", {
                                 
                 return response.data
             } catch (error) {
-                catchError(error)
+                this.catchError(error)
             }finally{
                 this.loading = false
             }
@@ -56,7 +56,7 @@ export const usePostStore = defineStore("posts", {
 
                 this.posts.push(response.data.data)
             } catch (error) {
-                catchError(error)
+                this.catchError(error)
             }finally{
                 this.loading = false
             }
@@ -68,7 +68,7 @@ export const usePostStore = defineStore("posts", {
             try {
                 await postServices.updatePost(id, postData)
             } catch (error) {
-                catchError(error)
+                this.catchError(error)
             }finally{
                 this.loading = false
             }
@@ -80,7 +80,7 @@ export const usePostStore = defineStore("posts", {
             try {
                 await postServices.deletePost(id)
             } catch (error) {
-                catchError(error)
+                this.catchError(error)
             }finally{
                 this.loading = false
             }
