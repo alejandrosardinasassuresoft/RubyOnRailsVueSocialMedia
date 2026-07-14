@@ -1,5 +1,5 @@
 class Authentication::GenerateToken
-  def inistialize(user:)
+  def initialize(user:)
     @user = user
   end
 

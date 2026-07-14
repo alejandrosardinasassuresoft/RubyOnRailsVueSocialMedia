@@ -1,20 +1,20 @@
-class Authenticate::DecodeToken
+class Authentication::DecodeToken
   def initialize(token:)
     @token = token
   end
 
   def call
-    decode_payload.first
-  rescue JWT::DecodeError, JWT::ExpiredSiganture
+    decoded_payload.first
+  rescue JWT::DecodeError, JWT::ExpiredSignature
       nil
   end
 
   private
   def decoded_payload
-    JWT.decode(token, secret_key, true, algorithm: "HS256")
+    JWT.decode(@token, secret_key, true, algorithm: "HS256")
   end
 
   def secret_key
-    Rails.application.secret_key
+    Rails.application.secret_key_base
   end
 end

@@ -2,6 +2,11 @@ module Api
   module V1
     class UsersController < Api::BaseController
       before_action :set_user, only: [ :show, :update, :destroy ]
+      before_action :authenticate!, only: [
+        :create,
+        :update,
+        :destroy
+      ]
 
       def index
         users = User.all

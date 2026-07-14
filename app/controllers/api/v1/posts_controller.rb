@@ -1,6 +1,8 @@
 class Api::V1::PostsController < Api::BaseController
   before_action :set_post, only: [ :show, :update, :destroy ]
 
+  before_action :authenticate!
+
   def index
     posts = Post.includes(:user).recent
     serialized = PostSerializer.render(posts)
@@ -9,14 +11,14 @@ class Api::V1::PostsController < Api::BaseController
   end
 
   def show
-    serialized = PostSerializer.render(posts)
+    serialized = PostSerializer.render(@posts)
     render json: serialized.as_json, status: :ok
   end
 
   def create
-    post = Post.create!(post_params)
+    post = current_user.posts.build(post_params)
 
-    render json: post, status: :created
+    render json: PostSerializer.render(post), status: :created
   end
 
   def update
@@ -41,7 +43,7 @@ class Api::V1::PostsController < Api::BaseController
     params.require(:post).permit(
       :title,
       :body,
-      :user_id
+      # :user_id
     )
   end
 end

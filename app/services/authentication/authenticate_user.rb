@@ -11,7 +11,7 @@ class Authentication::AuthenticateUser
 
     return nil unless user.authenticate(password)
 
-    Authenticate::GenerateToken.new(user: user).call
+    Authentication::GenerateToken.new(user: user).call
   end
 
   private
@@ -19,6 +19,6 @@ class Authentication::AuthenticateUser
   attr_reader :email, :password
 
   def user
-    @user ||= user.find_by(email: email)
+    @user ||= User.find_by(email: email)
   end
 end

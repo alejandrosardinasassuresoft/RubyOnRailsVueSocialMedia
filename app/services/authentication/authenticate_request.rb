@@ -1,26 +1,28 @@
-class AuthenticateRequeset
-  def initialize(request)
-    @request = request
-  end
+module Authentication
+  class AuthenticateRequest
+    def initialize(request:)
+      @request = request
+    end
 
-  def call
-    return nil unless token
+    def call
+      return nil unless token
 
-    payload = decode_token
+      payload = Authentication::DecodeToken.new(token: token).call
 
-    return nil unless payload
+      return nil unless payload
 
-    User.find_by(id: payload["user_id"])
-  end
+      User.find_by(id: payload["user_id"])
+    end
 
-  private
-  attr_reader :request
+    private
+    attr_reader :request
 
-  def token
-    authorizartion = request.headers["Authorizarion"]
+    def token
+      authorization = request.headers["Authorization"]
 
-    return nil if authorizartion.blank?
+      return nil if authorization.blank?
 
-    authorization.split.last
+      authorization.split(" ").last
+    end
   end
 end

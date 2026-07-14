@@ -19,6 +19,10 @@ Rails.application.routes.draw do
       resources :users
       resources :posts
       get "feed", to: "feed#index"
+
+      post "register", to: "auth#register"
+      post "login", to: "auth#login"
+      get "me", to: "auth#me"
     end
   end
 

@@ -13,7 +13,15 @@ module Api
     end
 
     def current_user
-      @current_user ||= AuthenticateRequest
+      @current_user ||= Authentication::AuthenticateRequest.new(request: request).call
+    end
+
+    def authenticate!
+      return if current_user
+
+      render json: {
+        error: "Unauthorized"
+      }, status: :unauthorized
     end
   end
 end
